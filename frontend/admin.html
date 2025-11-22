@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản trị Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔧 Quản trị viên</h1>
+            <a href="index.html" class="btn-admin">Về trang chủ</a>
+        </div>
+    </header>
+
+    <main class="container admin-panel">
+        <!-- SECTION 1: ĐĂNG BÀI -->
+        <h2>📝 Đăng bài viết mới</h2>
+        <form id="create-post-form">
+            <input type="password" id="admin-secret" placeholder="🔑 Nhập mật khẩu Admin (Bắt buộc để Đăng/Xóa)" required>
+            
+            <label>Danh mục xe:</label>
+            <select id="post-category" required>
+                <option value="Sedan">Xe Sedan</option>
+                <option value="SUV">Xe SUV</option>
+                <option value="Supercar">Siêu xe</option>
+                <option value="Motorbike">Xe Mô tô</option>
+                <option value="Khác">Khác</option>
+            </select>
+
+            <input type="text" id="post-title" placeholder="Tiêu đề bài viết" required>
+            <textarea id="post-content" rows="10" placeholder="Nội dung chi tiết..." required></textarea>
+            
+            <label>Hình ảnh (Tải lên S3):</label>
+            <input type="file" id="post-image" accept="image/*" required>
+            
+            <button type="submit" id="btn-submit">Đăng bài</button>
+        </form>
+        <p id="status-msg"></p>
+
+        <!-- SECTION 2: QUẢN LÝ BÀI VIẾT -->
+        <hr style="margin: 40px 0; border: 0; border-top: 2px dashed #ddd;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>🗑️ Quản lý bài viết đã đăng</h2>
+            <button onclick="loadAdminBlogs()" style="width: auto; background: #2f3542;">🔄 Tải danh sách</button>
+        </div>
+        <div id="admin-blog-list" style="margin-top: 20px;">
+            <p style="color: #777;">Nhấn nút "Tải danh sách" để xem các bài viết.</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

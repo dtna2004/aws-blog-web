@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xe & Đam Mê Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚗 Xe & Đam Mê</h1>
+            <a href="admin.html" class="btn-admin">Vào trang Admin</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- THANH LỌC DANH MỤC -->
+        <div class="filter-bar">
+            <label for="filter-category">📌 Lọc theo:</label>
+            <select id="filter-category" onchange="filterBlogs()">
+                <option value="All">Tất cả</option>
+                <option value="Sedan">Xe Sedan</option>
+                <option value="SUV">Xe SUV</option>
+                <option value="Supercar">Siêu xe</option>
+                <option value="Motorbike">Xe Mô tô</option>
+                <option value="Khác">Khác</option>
+            </select>
+        </div>
+
+        <div id="loading">Đang tải bài viết...</div>
+        <div id="blog-list" class="grid-container">
+            <!-- Bài viết sẽ hiển thị ở đây -->
+        </div>
+
+        <!-- FORM ĐĂNG KÝ TO VÀ ĐẸP HƠN -->
+        <section class="subscribe-section">
+            <h3>📬 Đăng ký nhận tin xe mới</h3>
+            <p>Nhận thông báo qua email ngay khi có bài viết mới!</p>
+            <div class="sub-input-group">
+                <input type="email" id="sub-email" placeholder="Nhập email của bạn tại đây...">
+                <button onclick="subscribeNewsletter()">Đăng ký</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal chi tiết bài viết -->
+    <div id="blog-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div style="margin-bottom: 10px;">
+                <span id="modal-category" class="cat-tag"></span>
+            </div>
+            <img id="modal-image" src="" alt="">
+            <p id="modal-content"></p>
+            <hr>
+            <h3>Bình luận</h3>
+            <div id="comments-list"></div>
+            <div class="comment-form">
+                <input type="text" id="cmt-user" placeholder="Tên bạn...">
+                <input type="text" id="cmt-text" placeholder="Viết bình luận...">
+                <button onclick="submitComment()">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
